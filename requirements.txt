@@ -1,0 +1,13 @@
+# Base (data-gen + manager stages): pure-Python, light.
+pyyaml>=6.0
+
+# Training stage (install on a CUDA-enabled machine):
+#   pip install -e ".[train]"
+# pulls in:
+#   torch>=2.3.0
+#   transformers>=4.44.0
+#   peft>=0.12.0
+#   trl>=0.10.0
+#   bitsandbytes>=0.43.0
+#   datasets>=2.20.0
+#   accelerate>=0.33.0

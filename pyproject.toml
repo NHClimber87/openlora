@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openlora"
+version = "0.1.0"
+description = "Corpus-to-hotload LoRA adapter lifecycle for local llama.cpp servers"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "OpenLoRA contributors" }]
+keywords = ["lora", "qlora", "llama.cpp", "peft", "local-llm", "fine-tuning", "adapters"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+# Base install is intentionally light: the data-gen and manager stages are
+# pure-Python (stdlib only, plus optional PyYAML for --config). Training pulls
+# the heavy CUDA stack in via the [train] extra.
+dependencies = [
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+train = [
+    "torch>=2.3.0",
+    "transformers>=4.44.0",
+    "peft>=0.12.0",
+    "trl>=0.10.0",
+    "bitsandbytes>=0.43.0",
+    "datasets>=2.20.0",
+    "accelerate>=0.33.0",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+openlora-data-gen = "openlora.data_gen:main"
+openlora-train = "openlora.train:main"
+openlora-manager = "openlora.manager:main"
+openlora-validate = "openlora.validator:main"
+
+[project.urls]
+Homepage = "https://github.com/NHClimber87/openlora"
+Issues = "https://github.com/NHClimber87/openlora/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

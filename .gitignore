@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# OpenLoRA runtime workspace (generated corpora, adapters, manifests)
+openlora-workspace/
+*.gguf
+*.safetensors
+
+# Local secrets / config
+.env
+openlora.yaml
+
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store

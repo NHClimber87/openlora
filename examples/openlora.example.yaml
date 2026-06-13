@@ -1,0 +1,22 @@
+# OpenLoRA configuration (optional).
+#
+# Pass with:  --config openlora.yaml   or set $OPENLORA_CONFIG
+# Any key omitted here falls back to the matching OPENLORA_* env var, then to a
+# self-contained default under ./openlora-workspace/. Nothing is machine-specific.
+
+# Folder to scrape for training corpora (data-gen --source overrides this).
+corpus_dir: ./examples/sample_docs
+
+# Where generated train/eval JSONL splits are written.
+training_data_dir: ./openlora-workspace/training-data
+
+# Where trained PEFT adapters, converted .gguf adapters, and manifest.json live.
+lora_dir: ./openlora-workspace/lora
+
+# Base model for training: a HuggingFace id OR a local safetensors directory.
+# Use a fp16/bf16 base for QLoRA (the toolkit 4-bit-quantizes it at load time).
+base_model: Qwen/Qwen2.5-7B-Instruct
+
+# llama-server endpoint for the adapter manager.
+server_host: localhost
+server_port: 8080
